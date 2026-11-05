@@ -29,6 +29,7 @@ return {
       -- see `:h vim.filetype.add` for usage
       extension = {
         foo = "fooscript",
+        tofu = "terraform",
       },
       filename = {
         [".foorc"] = "fooscript",
@@ -39,6 +40,20 @@ return {
         ["site%.ya?ml"] = "yaml.ansible",
         [".*/ansible/projects/.*.ya?ml"] = "yaml.ansible",
       },
+    },
+    rooter = {
+      -- detect the project root
+      detector = {
+        "lsp",
+        { ".git", "_darcs", ".hg", ".bzr", ".svn", "Makefile", "package.json" },
+      },
+      ignore = {
+        servers = {},
+        dirs = {},
+      },
+      autochdir = true,   -- automatically cd into the detected root
+      scope = "global",   -- "global" | "tab" | "win"
+      notify = false,     -- set true if you want to see the cd happening
     },
     -- vim options can be configured here
     options = {
